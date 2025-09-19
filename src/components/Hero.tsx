@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, Download, Github, Linkedin, Twitter, Code, Zap, Sparkles } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Twitter, Code, Zap, Sparkles, Globe, Cpu, Database } from 'lucide-react';
 import heroBackground from '@/assets/hero-background.jpg';
 
 const Hero = () => {
@@ -20,6 +20,8 @@ const Hero = () => {
   const [currentTagline, setCurrentTagline] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [scrollY, setScrollY] = useState(0);
+  const [time, setTime] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -34,7 +36,23 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Mouse tracking for parallax effect
+  // Time-based animation
+  useEffect(() => {
+    const animateTime = () => {
+      setTime(Date.now() * 0.001);
+      requestAnimationFrame(animateTime);
+    };
+    animateTime();
+  }, []);
+
+  // Scroll tracking
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Enhanced mouse tracking with momentum
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (heroRef.current) {
@@ -57,96 +75,181 @@ const Hero = () => {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Generate floating particles
-  const particles = Array.from({ length: 12 }, (_, i) => ({
+  // Generate enhanced floating particles with physics
+  const particles = Array.from({ length: 20 }, (_, i) => ({
     id: i,
-    size: Math.random() * 4 + 2,
+    size: Math.random() * 6 + 2,
     initialX: Math.random() * 100,
     initialY: Math.random() * 100,
-    duration: Math.random() * 10 + 15,
-    delay: Math.random() * 5,
+    duration: Math.random() * 15 + 10,
+    delay: Math.random() * 8,
+    physics: Math.random() > 0.5 ? 'float' : 'orbit',
+    speed: Math.random() * 0.5 + 0.2,
   }));
+
+  // Generate 3D geometric shapes
+  const geometricShapes = Array.from({ length: 8 }, (_, i) => ({
+    id: i,
+    type: ['circle', 'square', 'triangle'][Math.floor(Math.random() * 3)],
+    size: Math.random() * 60 + 20,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    rotation: Math.random() * 360,
+    speed: Math.random() * 0.3 + 0.1,
+  }));
+
+  // Interactive tech icons with physics
+  const techIcons = [
+    { Icon: Code, x: 15, y: 20, speed: 0.2, amplitude: 20 },
+    { Icon: Zap, x: 85, y: 30, speed: 0.3, amplitude: 25 },
+    { Icon: Sparkles, x: 20, y: 70, speed: 0.25, amplitude: 15 },
+    { Icon: Globe, x: 80, y: 65, speed: 0.4, amplitude: 30 },
+    { Icon: Cpu, x: 10, y: 45, speed: 0.35, amplitude: 20 },
+    { Icon: Database, x: 90, y: 50, speed: 0.28, amplitude: 25 },
+  ];
 
   return (
     <section 
       ref={heroRef}
       className="min-h-screen relative flex items-center justify-center overflow-hidden"
       style={{
-        background: `radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, hsl(var(--primary) / 0.15) 0%, transparent 50%)`
+        background: `
+          radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, 
+            hsl(var(--primary) / 0.2) 0%, 
+            hsl(var(--accent) / 0.1) 30%,
+            transparent 70%
+          )
+        `
       }}
     >
-      {/* Animated Background Layers */}
+      {/* Dynamic Wave Background */}
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-5 transition-transform duration-1000"
-        style={{ 
-          backgroundImage: `url(${heroBackground})`,
-          transform: `translate(${mousePosition.x * 20 - 10}px, ${mousePosition.y * 20 - 10}px)`
-        }}
-      />
-      
-      {/* Dynamic Gradient Overlay */}
-      <div 
-        className="absolute inset-0 opacity-90 transition-all duration-1000"
+        className="absolute inset-0 opacity-30"
         style={{
           background: `
-            linear-gradient(135deg, 
-              hsl(var(--background)) 0%,
-              hsl(var(--background) / 0.95) 25%,
-              hsl(var(--primary) / 0.1) 50%,
-              hsl(var(--background) / 0.95) 75%,
-              hsl(var(--background)) 100%
-            ),
-            radial-gradient(ellipse at ${50 + mousePosition.x * 20}% ${50 + mousePosition.y * 20}%, 
-              hsl(var(--primary) / 0.2) 0%, 
-              transparent 70%
+            radial-gradient(ellipse at ${50 + Math.sin(time * 0.5) * 20}% ${50 + Math.cos(time * 0.3) * 15}%, 
+              hsl(var(--primary) / 0.15) 0%, 
+              transparent 60%
             )
           `
         }}
       />
 
-      {/* Floating Particles */}
+      {/* Animated Background Image with 3D effect */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-10 transition-transform duration-700"
+        style={{ 
+          backgroundImage: `url(${heroBackground})`,
+          transform: `
+            perspective(1000px) 
+            rotateX(${mousePosition.y * 5 - 2.5}deg) 
+            rotateY(${mousePosition.x * 5 - 2.5}deg)
+            translateZ(${scrollY * -0.5}px)
+            translate(${mousePosition.x * 30 - 15}px, ${mousePosition.y * 30 - 15}px)
+          `
+        }}
+      />
+      
+      {/* Multi-layer Dynamic Gradient */}
+      <div 
+        className="absolute inset-0 opacity-95 transition-all duration-1000"
+        style={{
+          background: `
+            linear-gradient(
+              ${135 + Math.sin(time * 0.2) * 30}deg, 
+              hsl(var(--background)) 0%,
+              hsl(var(--background) / 0.9) 20%,
+              hsl(var(--primary) / ${0.05 + Math.sin(time * 0.3) * 0.05}) 40%,
+              hsl(var(--accent) / ${0.08 + Math.cos(time * 0.4) * 0.03}) 60%,
+              hsl(var(--background) / 0.95) 80%,
+              hsl(var(--background)) 100%
+            ),
+            radial-gradient(
+              ellipse at ${50 + mousePosition.x * 30}% ${50 + mousePosition.y * 30}%, 
+              hsl(var(--primary) / 0.25) 0%, 
+              hsl(var(--accent) / 0.15) 40%,
+              transparent 80%
+            )
+          `
+        }}
+      />
+
+      {/* Enhanced Floating Particles with Physics */}
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className="absolute rounded-full opacity-30 animate-float"
+          className="absolute rounded-full opacity-60 blur-[0.5px]"
           style={{
-            left: `${particle.initialX}%`,
-            top: `${particle.initialY}%`,
+            left: `${particle.initialX + Math.sin(time * particle.speed + particle.delay) * 10}%`,
+            top: `${particle.initialY + Math.cos(time * particle.speed * 0.7 + particle.delay) * 8}%`,
             width: `${particle.size}px`,
             height: `${particle.size}px`,
-            background: `hsl(var(--primary) / 0.6)`,
-            animationDuration: `${particle.duration}s`,
+            background: particle.physics === 'float' 
+              ? `hsl(var(--primary) / 0.7)` 
+              : `hsl(var(--accent) / 0.6)`,
+            transform: `
+              translate(${mousePosition.x * 40 - 20}px, ${mousePosition.y * 40 - 20}px)
+              scale(${1 + Math.sin(time * 2 + particle.delay) * 0.3})
+              rotate(${time * 30 + particle.delay * 45}deg)
+            `,
+            filter: `hue-rotate(${Math.sin(time * 0.5 + particle.delay) * 60}deg)`,
+            animation: `float ${particle.duration}s ease-in-out infinite`,
             animationDelay: `${particle.delay}s`,
-            transform: `translate(${mousePosition.x * 30 - 15}px, ${mousePosition.y * 30 - 15}px)`
           }}
         />
       ))}
 
-      {/* Floating Tech Icons */}
+      {/* 3D Geometric Shapes */}
+      {geometricShapes.map((shape) => (
+        <div
+          key={shape.id}
+          className="absolute opacity-20 pointer-events-none"
+          style={{
+            left: `${shape.x + Math.sin(time * shape.speed) * 5}%`,
+            top: `${shape.y + Math.cos(time * shape.speed * 0.8) * 3}%`,
+            width: `${shape.size}px`,
+            height: `${shape.size}px`,
+            transform: `
+              perspective(500px)
+              rotateX(${shape.rotation + time * 20}deg)
+              rotateY(${shape.rotation * 1.5 + time * 15}deg)
+              rotateZ(${time * 10}deg)
+              translate(${mousePosition.x * 20 - 10}px, ${mousePosition.y * 20 - 10}px)
+            `,
+            background: shape.type === 'circle' 
+              ? `radial-gradient(circle, hsl(var(--primary) / 0.4), transparent 70%)`
+              : shape.type === 'square'
+                ? `linear-gradient(45deg, hsl(var(--accent) / 0.4), hsl(var(--primary) / 0.2))`
+                : `conic-gradient(from 0deg, hsl(var(--primary) / 0.4), hsl(var(--accent) / 0.3), hsl(var(--primary) / 0.4))`,
+            borderRadius: shape.type === 'circle' ? '50%' : shape.type === 'triangle' ? '0' : '10%',
+            clipPath: shape.type === 'triangle' ? 'polygon(50% 0%, 0% 100%, 100% 100%)' : 'none',
+          }}
+        />
+      ))}
+
+      {/* Interactive Tech Icons with Advanced Physics */}
       <div className="absolute inset-0 pointer-events-none">
-        <Code 
-          className="absolute top-1/4 left-1/4 w-8 h-8 text-primary/20 animate-float" 
-          style={{ 
-            animationDuration: '4s',
-            transform: `translate(${mousePosition.x * 40 - 20}px, ${mousePosition.y * 40 - 20}px)`
-          }} 
-        />
-        <Zap 
-          className="absolute top-1/3 right-1/4 w-6 h-6 text-accent/30 animate-float" 
-          style={{ 
-            animationDuration: '5s',
-            animationDelay: '1s',
-            transform: `translate(${-mousePosition.x * 35 + 17}px, ${mousePosition.y * 35 - 17}px)`
-          }} 
-        />
-        <Sparkles 
-          className="absolute bottom-1/3 left-1/3 w-7 h-7 text-primary/25 animate-float" 
-          style={{ 
-            animationDuration: '6s',
-            animationDelay: '2s',
-            transform: `translate(${mousePosition.x * 25 - 12}px, ${-mousePosition.y * 25 + 12}px)`
-          }} 
-        />
+        {techIcons.map(({ Icon, x, y, speed, amplitude }, index) => (
+          <Icon 
+            key={index}
+            className="absolute w-8 h-8 opacity-30 hover:opacity-60 transition-all duration-500" 
+            style={{ 
+              left: `${x + Math.sin(time * speed + index) * (amplitude / 10)}%`,
+              top: `${y + Math.cos(time * speed * 0.7 + index) * (amplitude / 15)}%`,
+              transform: `
+                perspective(400px)
+                rotateX(${Math.sin(time * speed + index) * 20}deg)
+                rotateY(${Math.cos(time * speed + index) * 15}deg)
+                translateZ(${Math.sin(time * speed * 2 + index) * 20}px)
+                translate(${mousePosition.x * 50 - 25}px, ${mousePosition.y * 50 - 25}px)
+                scale(${1 + Math.sin(time * 3 + index) * 0.2})
+              `,
+              color: `hsl(${(time * 50 + index * 60) % 360}, 70%, 60%)`,
+              filter: `drop-shadow(0 0 10px hsl(var(--primary) / 0.5))`,
+              animationDuration: `${4 + index * 0.5}s`,
+            }} 
+          />
+        ))}
       </div>
       
       {/* Main Content */}
