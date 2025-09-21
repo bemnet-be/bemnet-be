@@ -183,7 +183,7 @@ const Hero = () => {
           return (
             <div
               key={index}
-              className={`absolute group transition-all duration-700 hover:scale-110 ${color}`}
+              className={`absolute group transition-all duration-700 hover:scale-110 ${color} hidden sm:block`}
         style={{ 
                 left: `${finalX}%`,
                 top: `${finalY + scrollParallax}%`,
@@ -200,7 +200,7 @@ const Hero = () => {
               }}
             >
               <Icon 
-                className="w-8 h-8 transition-all duration-500 group-hover:drop-shadow-xl" 
+                className="w-6 h-6 sm:w-8 sm:h-8 transition-all duration-500 group-hover:drop-shadow-xl" 
           style={{
                   filter: `hue-rotate(${Math.sin(time * 0.3 + index) * 15}deg)`,
                 }}
@@ -234,18 +234,18 @@ const Hero = () => {
       
       {/* Main Content with Minimal Scroll Effects */}
       <div 
-        className="container mx-auto px-6 text-center relative z-20"
+        className="container mx-auto px-4 sm:px-6 text-center relative z-20"
         style={{
           transform: getScrollTransform(0, -0.01),
           opacity: getScrollOpacity(1, 700)
         }}
       >
-        <div className="max-w-6xl mx-auto space-y-12 relative">
+        <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12 relative">
           {/* Professional Header */}
-          <div className="space-y-8 fade-in-up">
+          <div className="space-y-6 sm:space-y-8 fade-in-up">
             {/* Name and Title */}
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-7xl font-bold text-white relative group">
+            <div className="space-y-3 sm:space-y-4">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white relative group">
                 <span className="relative z-10 inline-block">
                 BEእMNET
               </span>
@@ -253,19 +253,19 @@ const Hero = () => {
             </h1>
               
               <div className="space-y-2">
-                <div className="text-2xl md:text-3xl text-slate-300 font-light">
+                <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-300 font-light">
                   Senior MERN Stack Developer
                 </div>
-                <div className="text-lg text-slate-400">
+                <div className="text-sm sm:text-base md:text-lg text-slate-400 px-4">
                   📍 Addis Ababa, Ethiopia • Available for Remote Work
                 </div>
             </div>
           </div>
 
             {/* Professional Taglines with Typing Effect */}
-          <div className="h-20 flex items-center justify-center fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <div className="h-16 sm:h-20 flex items-center justify-center fade-in-up px-4" style={{ animationDelay: '0.2s' }}>
             <div className="relative">
-                <h2 className="text-xl md:text-2xl text-center text-slate-300 font-light min-h-[2.5rem] flex items-center justify-center">
+                <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl text-center text-slate-300 font-light min-h-[2rem] sm:min-h-[2.5rem] flex items-center justify-center">
                 <span className="relative">
                     {displayedText}
                   <span className="absolute -right-1 top-0 w-0.5 h-full bg-primary animate-pulse"></span>
@@ -275,14 +275,14 @@ const Hero = () => {
           </div>
 
             {/* Professional Stats */}
-            <div className="flex flex-wrap justify-center gap-8 text-sm text-slate-400 fade-in-up" style={{ animationDelay: '0.3s' }}>
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 text-xs sm:text-sm text-slate-400 fade-in-up px-4" style={{ animationDelay: '0.3s' }}>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                <span>3+ Years MERN Experience</span>
+                <span>3+ Years MERN</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-                <span>50+ Projects Completed</span>
+                <span>50+ Projects</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
@@ -296,11 +296,11 @@ const Hero = () => {
           </div>
 
           {/* Professional Call to Action */}
-          <div className="flex justify-center items-center fade-in-up" style={{ animationDelay: '0.4s' }}>
+          <div className="flex justify-center items-center fade-in-up px-4" style={{ animationDelay: '0.4s' }}>
             <Button 
               size="lg"
               onClick={() => scrollToSection('contact')}
-              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-16 py-5 text-xl hover:shadow-2xl hover:shadow-blue-500/30 group relative overflow-hidden rounded-lg transition-all duration-300 hover:scale-105 border border-blue-500/20"
+              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-8 sm:px-12 md:px-16 py-4 sm:py-5 text-lg sm:text-xl hover:shadow-2xl hover:shadow-blue-500/30 group relative overflow-hidden rounded-lg transition-all duration-300 hover:scale-105 border border-blue-500/20 w-full sm:w-auto"
             >
               <span className="relative z-10">Let's Talk</span>
               <div className="absolute inset-0 bg-white/10 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
@@ -308,7 +308,7 @@ const Hero = () => {
           </div>
 
           {/* Professional Social Links */}
-          <div className="flex justify-center space-x-8 fade-in-up" style={{ animationDelay: '0.6s' }}>
+          <div className="flex justify-center space-x-6 sm:space-x-8 fade-in-up px-4" style={{ animationDelay: '0.6s' }}>
             {[
               { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn", delay: 0 },
               { Icon: Send, href: "https://t.me", label: "Telegram", delay: 100 },
@@ -322,7 +322,7 @@ const Hero = () => {
                 style={{ animationDelay: `${delay}ms` }}
                 title={label}
               >
-                <Icon className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
                 <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="bg-slate-800/90 text-white text-xs px-2 py-1 rounded whitespace-nowrap border border-slate-600">
                     {label}
