@@ -310,10 +310,10 @@ const Hero = () => {
           {/* Professional Social Links */}
           <div className="flex justify-center space-x-6 sm:space-x-8 fade-in-up px-4" style={{ animationDelay: '0.6s' }}>
             {[
-              { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn", delay: 0 },
-              { Icon: Send, href: "https://t.me", label: "Telegram", delay: 100 },
-              { Icon: Phone, href: "tel:+251912345678", label: "Phone", delay: 200 },
-              { Icon: Mail, href: "mailto:bemnet@example.com", label: "Email", delay: 300 }
+              { Icon: Linkedin, href: "https://www.linkedin.com/in/bemnet-jemal", label: "LinkedIn", delay: 0 },
+              { Icon: Send, href: "https://t.me/Bemnet_be", label: "Telegram", delay: 100 },
+              { Icon: Phone, href: "tel:+251943626231", label: "Phone", delay: 200 },
+              { Icon: Mail, href: "mailto:bemnetbe30@gmail.com", label: "Email", delay: 300 }
             ].map(({ Icon, href, label, delay }, index) => (
               <a 
                 key={index}
