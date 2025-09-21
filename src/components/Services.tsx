@@ -1,4 +1,4 @@
-import { Code, Smartphone, Server, Palette, Headphones, Zap } from 'lucide-react';
+import { Code, Smartphone, Server, Settings, Headphones, Zap } from 'lucide-react';
 
 const Services = () => {
   const services = [
@@ -12,8 +12,8 @@ const Services = () => {
     {
       icon: Smartphone,
       title: 'Mobile App Development',
-      description: 'Cross-platform mobile applications with React Native and Flutter for iOS and Android.',
-      features: ['React Native', 'Flutter', 'Cross-Platform', 'App Store Deployment'],
+      description: 'Cross-platform mobile applications with React Native for iOS and Android.',
+      features: ['React Native', 'Cross-Platform', 'App Store Deployment', 'Firebase Integration'],
       color: 'text-green-400'
     },
     {
@@ -24,10 +24,10 @@ const Services = () => {
       color: 'text-purple-400'
     },
     {
-      icon: Palette,
-      title: 'UI/UX Design',
-      description: 'Beautiful, intuitive user interfaces designed with TailwindCSS and modern design principles.',
-      features: ['TailwindCSS', 'Responsive Design', 'User Experience', 'Design Systems'],
+      icon: Settings,
+      title: 'Custom System Development',
+      description: 'Tailored software solutions and custom systems built to meet specific business requirements.',
+      features: ['Custom Solutions', 'System Integration', 'API Development', 'Database Design'],
       color: 'text-orange-400'
     },
     {
@@ -85,12 +85,17 @@ const Services = () => {
             <p className="text-muted-foreground mb-6">
               Let's discuss how I can help bring your vision to life with modern, scalable solutions.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-6 py-3 bg-hero-gradient text-white rounded-lg font-medium hover:opacity-90 transition-opacity">
+            <div className="flex justify-center">
+              <button 
+                onClick={() => {
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="px-6 py-3 bg-hero-gradient text-white rounded-lg font-medium hover:opacity-90 transition-opacity"
+              >
                 Get Started
-              </button>
-              <button className="px-6 py-3 border border-border rounded-lg hover:bg-secondary/50 transition-colors">
-                View Portfolio
               </button>
             </div>
           </div>

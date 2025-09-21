@@ -1,13 +1,13 @@
-import { Github, Linkedin, Twitter, Heart, Mail } from 'lucide-react';
+import { Linkedin, Send, Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:bemnet.jemal@example.com', label: 'Email' }
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/bemnet-jemal', label: 'LinkedIn' },
+    { icon: Send, href: 'https://t.me/Bemnet_be', label: 'Telegram' },
+    { icon: Mail, href: 'mailto:bemnetbe30@gmail.com', label: 'Email' },
+    { icon: Phone, href: 'tel:+251943626231', label: 'Phone' }
   ];
 
   const scrollToTop = () => {
@@ -24,7 +24,7 @@ const Footer = () => {
               onClick={scrollToTop}
               className="text-2xl font-bold gradient-text hover:opacity-80 transition-opacity"
             >
-              Bemnet Jemal
+              BEእMNET
             </button>
             <p className="text-muted-foreground mt-2">
               Full Stack & Mobile Developer
@@ -48,21 +48,18 @@ const Footer = () => {
           {/* Copyright */}
           <div className="text-center md:text-right">
             <p className="text-muted-foreground text-sm">
-              © {currentYear} Bemnet Jemal. All rights reserved.
-            </p>
-            <p className="text-muted-foreground text-xs mt-1 flex items-center justify-center md:justify-end">
-              Made with <Heart className="w-3 h-3 mx-1 text-red-500" /> and lots of coffee
+              © {currentYear} BEእMNET. All rights reserved.
             </p>
           </div>
         </div>
 
         {/* Divider */}
         <div className="border-t border-border mt-8 pt-8">
-          <div className="text-center">
+          {/* <div className="text-center">
             <p className="text-xs text-muted-foreground">
               This portfolio was built with React, TypeScript, TailwindCSS, and lots of passion for clean code.
             </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer>

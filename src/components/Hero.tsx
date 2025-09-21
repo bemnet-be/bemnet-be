@@ -1,42 +1,76 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, Download, Github, Linkedin, Twitter, Code, Zap, Sparkles, Globe, Cpu, Database } from 'lucide-react';
-import heroBackground from '@/assets/hero-background.jpg';
+import { ArrowDown, Download, Github, Linkedin, Send, Phone, Mail, Code, Zap, Sparkles, Globe, Cpu, Database, Smartphone, Layers, GitBranch, Terminal } from 'lucide-react';
 
 const Hero = () => {
-  const taglines = [
-    "Full Stack & Mobile Developer",
-    "Turning Ideas into Scalable Solutions",
-    "Passionate About Code & Creativity",
-    "Building Seamless Web & Mobile Experiences",
-    "Problem Solver | Innovator | Tech Enthusiast",
-    "From Concept to Code — I Make It Happen",
-    "Clean Code, Beautiful Design, Powerful Impact",
-    "Bridging Frontend, Backend & Mobile Together",
-    "Transforming Businesses Through Technology",
-    "Crafting the Future, One Line of Code at a Time"
-  ];
+  const taglines = useMemo(() => [
+    "Senior MERN Stack Developer",
+    "Building Scalable Web & Mobile Applications",
+    "3+ Years of Production Experience",
+    "React • Node.js • MongoDB • Express.js",
+    "Delivering High-Performance MERN Applications",
+    "From MVP to Enterprise Scale",
+    "React Native for Cross-Platform Mobile",
+    "Full-Stack JavaScript Solutions",
+    "Leading Technical Teams & Projects",
+    "Transforming Ideas into MERN Applications"
+  ], []);
 
   const [currentTagline, setCurrentTagline] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [scrollY, setScrollY] = useState(0);
   const [time, setTime] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
 
+  // MERN Stack focused tech stack
+  const techIcons = useMemo(() => [
+    { Icon: Code, label: 'React.js', x: 15, y: 25, z: 0, speed: 0.02, color: 'text-blue-400' },
+    { Icon: Database, label: 'MongoDB', x: 80, y: 20, z: 0, speed: 0.025, color: 'text-green-400' },
+    { Icon: Globe, label: 'Express.js', x: 20, y: 70, z: 0, speed: 0.03, color: 'text-orange-400' },
+    { Icon: Smartphone, label: 'React Native', x: 75, y: 75, z: 0, speed: 0.035, color: 'text-purple-400' },
+    { Icon: Cpu, label: 'Node.js', x: 50, y: 15, z: 0, speed: 0.02, color: 'text-cyan-400' },
+    { Icon: Layers, label: 'MERN Stack', x: 10, y: 50, z: 0, speed: 0.03, color: 'text-pink-400' },
+    { Icon: GitBranch, label: 'TypeScript', x: 85, y: 50, z: 0, speed: 0.025, color: 'text-yellow-400' },
+    { Icon: Terminal, label: 'Next.js', x: 25, y: 90, z: 0, speed: 0.04, color: 'text-red-400' },
+    { Icon: Zap, label: 'Mobile Apps', x: 70, y: 90, z: 0, speed: 0.03, color: 'text-indigo-400' },
+    { Icon: Sparkles, label: 'Full Stack', x: 50, y: 85, z: 0, speed: 0.02, color: 'text-emerald-400' },
+  ], []);
+
+  // Typing and deleting effect
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsTyping(false);
-      setTimeout(() => {
+    const currentText = taglines[currentTagline];
+    const typingSpeed = 100;
+    const deletingSpeed = 50;
+    const pauseTime = 2000;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        // Typing phase
+        if (displayedText.length < currentText.length) {
+          setDisplayedText(currentText.slice(0, displayedText.length + 1));
+        } else {
+          // Finished typing, wait then start deleting
+          setTimeout(() => setIsDeleting(true), pauseTime);
+        }
+      } else {
+        // Deleting phase
+        if (displayedText.length > 0) {
+          setDisplayedText(displayedText.slice(0, -1));
+        } else {
+          // Finished deleting, move to next tagline
+          setIsDeleting(false);
         setCurrentTagline((prev) => (prev + 1) % taglines.length);
-        setIsTyping(true);
-      }, 500);
-    }, 4000);
+        }
+      }
+    }, isDeleting ? deletingSpeed : typingSpeed);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, currentTagline, taglines]);
 
-  // Time-based animation
+  // Time-based animation for smooth effects
   useEffect(() => {
     const animateTime = () => {
       setTime(Date.now() * 0.001);
@@ -45,14 +79,40 @@ const Hero = () => {
     animateTime();
   }, []);
 
-  // Scroll tracking
+  // Ultra-smooth scroll effect with animations
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    let ticking = false;
+    let lastScrollY = 0;
+    
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          setScrollY(currentScrollY);
+          
+          // Add smooth scroll momentum
+          const scrollDelta = currentScrollY - lastScrollY;
+          if (Math.abs(scrollDelta) > 1) {
+            // Trigger smooth scroll animations
+            document.documentElement.style.setProperty('--scroll-velocity', scrollDelta.toString());
+          }
+          
+          lastScrollY = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    // Enhanced scroll event listener
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
-  // Enhanced mouse tracking with momentum
+  // Mouse tracking for interactive effects
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (heroRef.current) {
@@ -75,275 +135,204 @@ const Hero = () => {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Generate enhanced floating particles with physics
-  const particles = Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 6 + 2,
-    initialX: Math.random() * 100,
-    initialY: Math.random() * 100,
-    duration: Math.random() * 15 + 10,
-    delay: Math.random() * 8,
-    physics: Math.random() > 0.5 ? 'float' : 'orbit',
-    speed: Math.random() * 0.5 + 0.2,
-  }));
+  // Minimal scroll calculations
+  const getScrollTransform = (baseY: number, speed: number = 0.05) => {
+    const y = baseY + (scrollY * speed);
+    return `translate3d(0, ${y}px, 0)`;
+  };
 
-  // Generate 3D geometric shapes
-  const geometricShapes = Array.from({ length: 8 }, (_, i) => ({
-    id: i,
-    type: ['circle', 'square', 'triangle'][Math.floor(Math.random() * 3)],
-    size: Math.random() * 60 + 20,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    rotation: Math.random() * 360,
-    speed: Math.random() * 0.3 + 0.1,
-  }));
-
-  // Interactive tech icons with physics
-  const techIcons = [
-    { Icon: Code, x: 15, y: 20, speed: 0.2, amplitude: 20 },
-    { Icon: Zap, x: 85, y: 30, speed: 0.3, amplitude: 25 },
-    { Icon: Sparkles, x: 20, y: 70, speed: 0.25, amplitude: 15 },
-    { Icon: Globe, x: 80, y: 65, speed: 0.4, amplitude: 30 },
-    { Icon: Cpu, x: 10, y: 45, speed: 0.35, amplitude: 20 },
-    { Icon: Database, x: 90, y: 50, speed: 0.28, amplitude: 25 },
-  ];
+  const getScrollOpacity = (baseOpacity: number = 1, fadeStart: number = 600) => {
+    const opacity = Math.max(0, baseOpacity - (scrollY / fadeStart));
+    return opacity;
+  };
 
   return (
     <section 
       ref={heroRef}
-      className="min-h-screen relative flex items-center justify-center overflow-hidden"
-      style={{
-        background: `
-          radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, 
-            hsl(var(--primary) / 0.2) 0%, 
-            hsl(var(--accent) / 0.1) 30%,
-            transparent 70%
-          )
-        `
-      }}
+      className="min-h-screen relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
     >
-      {/* Dynamic Wave Background */}
+      {/* Professional Grid Background */}
       <div 
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-20"
         style={{
-          background: `
-            radial-gradient(ellipse at ${50 + Math.sin(time * 0.5) * 20}% ${50 + Math.cos(time * 0.3) * 15}%, 
-              hsl(var(--primary) / 0.15) 0%, 
-              transparent 60%
-            )
-          `
+          backgroundImage: `
+            linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '50px 50px',
+          transform: `translate(${mousePosition.x * 1}px, ${mousePosition.y * 1}px)`,
+          opacity: getScrollOpacity(0.25, 800)
         }}
       />
 
-      {/* Animated Background Image with 3D effect */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center opacity-10 transition-transform duration-700"
+      {/* Subtle Tech Icons - More Professional */}
+      <div className="absolute inset-0 pointer-events-none">
+        {techIcons.map(({ Icon, label, x, y, speed, color }, index) => {
+          const floatX = x + Math.sin(time * speed + index) * 1;
+          const floatY = y + Math.cos(time * speed * 0.8 + index) * 1;
+          const mouseInfluence = 5;
+          const finalX = floatX + (mousePosition.x - 0.5) * mouseInfluence;
+          const finalY = floatY + (mousePosition.y - 0.5) * mouseInfluence;
+          const scale = 1 + Math.sin(time * speed * 2 + index) * 0.05;
+          const rotation = Math.sin(time * speed + index) * 5;
+          
+          // Minimal scroll effects
+          const scrollParallax = scrollY * 0.01; // Very subtle parallax
+          const scrollOpacity = getScrollOpacity(0.7, 800);
+          
+          return (
+            <div
+              key={index}
+              className={`absolute group transition-all duration-700 hover:scale-110 ${color}`}
         style={{ 
-          backgroundImage: `url(${heroBackground})`,
+                left: `${finalX}%`,
+                top: `${finalY + scrollParallax}%`,
           transform: `
             perspective(1000px) 
-            rotateX(${mousePosition.y * 5 - 2.5}deg) 
-            rotateY(${mousePosition.x * 5 - 2.5}deg)
-            translateZ(${scrollY * -0.5}px)
-            translate(${mousePosition.x * 30 - 15}px, ${mousePosition.y * 30 - 15}px)
-          `
-        }}
-      />
-      
-      {/* Multi-layer Dynamic Gradient */}
-      <div 
-        className="absolute inset-0 opacity-95 transition-all duration-1000"
-        style={{
-          background: `
-            linear-gradient(
-              ${135 + Math.sin(time * 0.2) * 30}deg, 
-              hsl(var(--background)) 0%,
-              hsl(var(--background) / 0.9) 20%,
-              hsl(var(--primary) / ${0.05 + Math.sin(time * 0.3) * 0.05}) 40%,
-              hsl(var(--accent) / ${0.08 + Math.cos(time * 0.4) * 0.03}) 60%,
-              hsl(var(--background) / 0.95) 80%,
-              hsl(var(--background)) 100%
-            ),
-            radial-gradient(
-              ellipse at ${50 + mousePosition.x * 30}% ${50 + mousePosition.y * 30}%, 
-              hsl(var(--primary) / 0.25) 0%, 
-              hsl(var(--accent) / 0.15) 40%,
-              transparent 80%
-            )
-          `
-        }}
-      />
-
-      {/* Enhanced Floating Particles with Physics */}
-      {particles.map((particle) => (
-        <div
-          key={particle.id}
-          className="absolute rounded-full opacity-60 blur-[0.5px]"
+                  rotateX(${Math.sin(time * speed + index) * 5}deg)
+                  rotateY(${Math.cos(time * speed + index) * 5}deg)
+                  rotateZ(${rotation}deg)
+                  scale(${scale})
+                  translateZ(${Math.sin(time * speed * 1.5 + index) * 10}px)
+                `,
+                filter: `drop-shadow(0 0 10px currentColor)`,
+                opacity: scrollOpacity,
+              }}
+            >
+              <Icon 
+                className="w-8 h-8 transition-all duration-500 group-hover:drop-shadow-xl" 
           style={{
-            left: `${particle.initialX + Math.sin(time * particle.speed + particle.delay) * 10}%`,
-            top: `${particle.initialY + Math.cos(time * particle.speed * 0.7 + particle.delay) * 8}%`,
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-            background: particle.physics === 'float' 
-              ? `hsl(var(--primary) / 0.7)` 
-              : `hsl(var(--accent) / 0.6)`,
-            transform: `
-              translate(${mousePosition.x * 40 - 20}px, ${mousePosition.y * 40 - 20}px)
-              scale(${1 + Math.sin(time * 2 + particle.delay) * 0.3})
-              rotate(${time * 30 + particle.delay * 45}deg)
-            `,
-            filter: `hue-rotate(${Math.sin(time * 0.5 + particle.delay) * 60}deg)`,
-            animation: `float ${particle.duration}s ease-in-out infinite`,
-            animationDelay: `${particle.delay}s`,
-          }}
-        />
-      ))}
+                  filter: `hue-rotate(${Math.sin(time * 0.3 + index) * 15}deg)`,
+                }}
+              />
+              <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="bg-slate-800/90 text-white text-xs px-2 py-1 rounded whitespace-nowrap border border-slate-600">
+                  {label}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
-      {/* 3D Geometric Shapes */}
-      {geometricShapes.map((shape) => (
-        <div
-          key={shape.id}
-          className="absolute opacity-20 pointer-events-none"
-          style={{
-            left: `${shape.x + Math.sin(time * shape.speed) * 5}%`,
-            top: `${shape.y + Math.cos(time * shape.speed * 0.8) * 3}%`,
-            width: `${shape.size}px`,
-            height: `${shape.size}px`,
-            transform: `
-              perspective(500px)
-              rotateX(${shape.rotation + time * 20}deg)
-              rotateY(${shape.rotation * 1.5 + time * 15}deg)
-              rotateZ(${time * 10}deg)
-              translate(${mousePosition.x * 20 - 10}px, ${mousePosition.y * 20 - 10}px)
-            `,
-            background: shape.type === 'circle' 
-              ? `radial-gradient(circle, hsl(var(--primary) / 0.4), transparent 70%)`
-              : shape.type === 'square'
-                ? `linear-gradient(45deg, hsl(var(--accent) / 0.4), hsl(var(--primary) / 0.2))`
-                : `conic-gradient(from 0deg, hsl(var(--primary) / 0.4), hsl(var(--accent) / 0.3), hsl(var(--primary) / 0.4))`,
-            borderRadius: shape.type === 'circle' ? '50%' : shape.type === 'triangle' ? '0' : '10%',
-            clipPath: shape.type === 'triangle' ? 'polygon(50% 0%, 0% 100%, 100% 100%)' : 'none',
-          }}
-        />
-      ))}
-
-      {/* Interactive Tech Icons with Advanced Physics */}
+      {/* Professional Code Lines Animation */}
       <div className="absolute inset-0 pointer-events-none">
-        {techIcons.map(({ Icon, x, y, speed, amplitude }, index) => (
-          <Icon 
-            key={index}
-            className="absolute w-8 h-8 opacity-30 hover:opacity-60 transition-all duration-500" 
+        {Array.from({ length: 8 }, (_, i) => (
+          <div
+            key={i}
+            className="absolute h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
             style={{ 
-              left: `${x + Math.sin(time * speed + index) * (amplitude / 10)}%`,
-              top: `${y + Math.cos(time * speed * 0.7 + index) * (amplitude / 15)}%`,
-              transform: `
-                perspective(400px)
-                rotateX(${Math.sin(time * speed + index) * 20}deg)
-                rotateY(${Math.cos(time * speed + index) * 15}deg)
-                translateZ(${Math.sin(time * speed * 2 + index) * 20}px)
-                translate(${mousePosition.x * 50 - 25}px, ${mousePosition.y * 50 - 25}px)
-                scale(${1 + Math.sin(time * 3 + index) * 0.2})
-              `,
-              color: `hsl(${(time * 50 + index * 60) % 360}, 70%, 60%)`,
-              filter: `drop-shadow(0 0 10px hsl(var(--primary) / 0.5))`,
-              animationDuration: `${4 + index * 0.5}s`,
+              left: `${i * 12.5}%`,
+              top: `${20 + i * 10}%`,
+              width: '200px',
+              transform: `translateX(${Math.sin(time * 0.5 + i) * 50}px)`,
+              opacity: 0.3,
             }} 
           />
         ))}
       </div>
       
-      {/* Main Content */}
-      <div className="container mx-auto px-6 text-center relative z-10">
-        <div className="max-w-4xl mx-auto space-y-8">
-          {/* Name with Glitch Effect */}
-          <div className="space-y-4 fade-in-up">
-            <h1 className="heading-xl gradient-text relative group cursor-default">
-              <span className="relative z-10 inline-block hover:animate-pulse transition-all duration-300">
-                Bemnet Jemal
+      {/* Main Content with Minimal Scroll Effects */}
+      <div 
+        className="container mx-auto px-6 text-center relative z-20"
+        style={{
+          transform: getScrollTransform(0, -0.01),
+          opacity: getScrollOpacity(1, 700)
+        }}
+      >
+        <div className="max-w-6xl mx-auto space-y-12 relative">
+          {/* Professional Header */}
+          <div className="space-y-8 fade-in-up">
+            {/* Name and Title */}
+            <div className="space-y-4">
+              <h1 className="text-5xl md:text-7xl font-bold text-white relative group">
+                <span className="relative z-10 inline-block">
+                BEእMNET
               </span>
-              <span 
-                className="absolute inset-0 text-primary/30 -translate-x-1 translate-y-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                aria-hidden="true"
-              >
-                Bemnet Jemal
-              </span>
-              <span 
-                className="absolute inset-0 text-accent/30 translate-x-1 -translate-y-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                aria-hidden="true"
-              >
-                Bemnet Jemal
-              </span>
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             </h1>
-            <div 
-              className="text-muted-foreground text-lg transform transition-transform duration-300"
-              style={{ transform: `translateX(${mousePosition.x * 10 - 5}px)` }}
-            >
-              📍 Addis Ababa, Ethiopia
+              
+              <div className="space-y-2">
+                <div className="text-2xl md:text-3xl text-slate-300 font-light">
+                  Senior MERN Stack Developer
+                </div>
+                <div className="text-lg text-slate-400">
+                  📍 Addis Ababa, Ethiopia • Available for Remote Work
+                </div>
             </div>
           </div>
 
-          {/* Enhanced Rotating Taglines */}
+            {/* Professional Taglines with Typing Effect */}
           <div className="h-20 flex items-center justify-center fade-in-up" style={{ animationDelay: '0.2s' }}>
             <div className="relative">
-              <h2 className={`heading-md text-center transition-all duration-700 transform ${
-                isTyping 
-                  ? 'opacity-100 translate-y-0 scale-100' 
-                  : 'opacity-0 translate-y-6 scale-95'
-              }`}>
+                <h2 className="text-xl md:text-2xl text-center text-slate-300 font-light min-h-[2.5rem] flex items-center justify-center">
                 <span className="relative">
-                  {taglines[currentTagline]}
+                    {displayedText}
                   <span className="absolute -right-1 top-0 w-0.5 h-full bg-primary animate-pulse"></span>
                 </span>
               </h2>
             </div>
           </div>
 
-          {/* Enhanced Call to Actions */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up" style={{ animationDelay: '0.4s' }}>
+            {/* Professional Stats */}
+            <div className="flex flex-wrap justify-center gap-8 text-sm text-slate-400 fade-in-up" style={{ animationDelay: '0.3s' }}>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                <span>3+ Years MERN Experience</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                <span>50+ Projects Completed</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                <span>React Native Expert</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
+                <span>Remote Available</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Professional Call to Action */}
+          <div className="flex justify-center items-center fade-in-up" style={{ animationDelay: '0.4s' }}>
             <Button 
               size="lg"
-              onClick={() => scrollToSection('projects')}
-              className="bg-hero-gradient hover:opacity-90 text-white font-medium px-8 py-3 hover-glow group relative overflow-hidden"
+              onClick={() => scrollToSection('contact')}
+              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-16 py-5 text-xl hover:shadow-2xl hover:shadow-blue-500/30 group relative overflow-hidden rounded-lg transition-all duration-300 hover:scale-105 border border-blue-500/20"
             >
-              <span className="relative z-10">View My Work</span>
-              <div className="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
-            </Button>
-            <Button 
-              variant="outline"
-              size="lg"
-              className="border-border hover:bg-secondary/50 px-8 py-3 group hover-glow"
-            >
-              <Download className="w-4 h-4 mr-2 group-hover:animate-bounce" />
-              Download CV
+              <span className="relative z-10">Let's Talk</span>
+              <div className="absolute inset-0 bg-white/10 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
             </Button>
           </div>
 
-          {/* Enhanced Social Links */}
+          {/* Professional Social Links */}
           <div className="flex justify-center space-x-8 fade-in-up" style={{ animationDelay: '0.6s' }}>
             {[
-              { Icon: Github, href: "https://github.com", delay: 0 },
-              { Icon: Linkedin, href: "https://linkedin.com", delay: 100 },
-              { Icon: Twitter, href: "https://twitter.com", delay: 200 }
-            ].map(({ Icon, href, delay }, index) => (
+              { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn", delay: 0 },
+              { Icon: Send, href: "https://t.me", label: "Telegram", delay: 100 },
+              { Icon: Phone, href: "tel:+251912345678", label: "Phone", delay: 200 },
+              { Icon: Mail, href: "mailto:bemnet@example.com", label: "Email", delay: 300 }
+            ].map(({ Icon, href, label, delay }, index) => (
               <a 
                 key={index}
                 href={href} 
-                className="text-muted-foreground hover:text-primary transition-all duration-300 hover-glow group"
+                className="text-slate-400 hover:text-white transition-all duration-300 hover:drop-shadow-lg group relative"
                 style={{ animationDelay: `${delay}ms` }}
+                title={label}
               >
                 <Icon className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
+                <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="bg-slate-800/90 text-white text-xs px-2 py-1 rounded whitespace-nowrap border border-slate-600">
+                    {label}
+                  </div>
+                </div>
               </a>
             ))}
           </div>
         </div>
 
-        {/* Enhanced Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="flex flex-col items-center space-y-2">
-            <ArrowDown className="w-6 h-6 text-muted-foreground hover:text-primary transition-colors duration-300" />
-            <div className="w-px h-8 bg-gradient-to-b from-primary to-transparent"></div>
-          </div>
-        </div>
       </div>
     </section>
   );

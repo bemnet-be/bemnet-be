@@ -1,55 +1,67 @@
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Github, Smartphone, Globe, Users, BookOpen } from 'lucide-react';
+import { ExternalLink, Globe, Users } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
     {
-      title: 'MediConnect',
-      subtitle: 'Telemedicine Platform',
-      description: 'Web & mobile app for online consultations, appointments, digital prescriptions.',
-      longDescription: 'A comprehensive telemedicine platform enabling healthcare providers to conduct virtual consultations, manage patient appointments, and issue digital prescriptions. Features include real-time video calls, patient history management, and secure messaging.',
-      tech: ['React', 'Next.js', 'Node.js', 'TypeScript', 'TailwindCSS', 'MongoDB'],
-      icon: Users,
+      title: 'BGI Ethiopia Web Redesign',
+      subtitle: 'Enhancing Visibility and User Experience',
+      description: 'Developed a user-friendly website showcasing BGI Ethiopia\'s brands, history, and values while enabling job applications and news updates.',
+      longDescription: 'Designed a responsive, visually appealing site with smooth navigation, integrating modern UI/UX principles and robust backend systems for scalability. Enhanced brand visibility, streamlined recruitment, and boosted customer engagement globally.',
+      tech: ['React', 'Front-End Development', 'Web Development'],
+      icon: Globe,
       color: 'text-blue-400',
-      github: 'https://github.com',
-      live: 'https://demo.com',
+      github: '#',
+      live: 'https://www.bgiethiopia.com/',
+      category: 'Corporate Website'
+    },
+    {
+      title: 'Wastina Health Insurance',
+      subtitle: 'Health Insurance Package System',
+      description: 'Developed a responsive web app for purchasing health insurance packages with secure API integration and admin dashboard.',
+      longDescription: 'Built with React, TypeScript, Tailwind, and TanStack Query, the platform enables users to browse, book, and manage insurance plans. Improved accessibility and streamlined the insurance buying process for customers.',
+      tech: ['React', 'TypeScript', 'Tailwind CSS', 'API Integration'],
+      icon: Users,
+      color: 'text-green-400',
+      github: '#',
+      live: 'https://mywastina.com/',
+      category: 'Healthcare'
+    },
+    // {
+    //   title: 'Castel Winery Website',
+    //   subtitle: 'Highlighting Ethiopian Wines and Sustainability',
+    //   description: 'Developed a modern, interactive website to promote Castel Winery\'s sustainable wine production and heritage in Ethiopia.',
+    //   longDescription: 'Built a responsive platform with intuitive navigation, showcasing products, awards, and vineyard tours, integrating online ordering capabilities. Boosted brand awareness, streamlined e-commerce, and enhanced global engagement with Ethiopian wines.',
+    //   tech: ['React', 'Front-End Development', 'Web Development'],
+    //   icon: Globe,
+    //   color: 'text-purple-400',
+    //   github: '#',
+    //   live: '#',
+    //   category: 'E-commerce'
+    // },
+    {
+      title: 'HabariDoc',
+      subtitle: 'Telemedicine Web Application',
+      description: 'Developed the frontend for a telemedicine platform enabling patients to search doctors, book appointments, and attend video consultations.',
+      longDescription: 'Built with TypeScript, Tailwind CSS, and TanStack Query, the solution improved accessibility and streamlined doctor-patient interaction with a responsive, user-friendly UI.',
+      tech: ['TypeScript', 'React', 'Mobile app', 'Web app'],
+      icon: Users,
+      color: 'text-orange-400',
+      github: '#',
+      live: 'https://habaridoc.com/',
       category: 'Healthcare'
     },
     {
-      title: 'Foodly',
-      subtitle: 'Restaurant Ordering & QR Menu System',
-      description: 'QR-based digital menu, real-time order tracking.',
-      longDescription: 'Modern restaurant ordering system featuring QR code menus, real-time order tracking, payment processing, and kitchen management dashboard. Supports multiple restaurants and customizable menu layouts.',
-      tech: ['React Native', 'Flutter', 'Firebase', 'Node.js'],
-      icon: Smartphone,
-      color: 'text-green-400',
-      github: 'https://github.com',
-      live: 'https://demo.com',
-      category: 'Food & Beverage'
-    },
-    {
-      title: 'TaskHive',
-      subtitle: 'Team Collaboration Tool',
-      description: 'Productivity app with Kanban boards, chat, analytics dashboards.',
-      longDescription: 'Enterprise-grade team collaboration platform with Kanban boards, real-time chat, project analytics, time tracking, and team performance insights. Integrates with popular development tools.',
-      tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'TailwindCSS'],
-      icon: Users,
-      color: 'text-purple-400',
-      github: 'https://github.com',
-      live: 'https://demo.com',
-      category: 'Productivity'
-    },
-    {
-      title: 'EduLink',
-      subtitle: 'Online Learning Platform',
-      description: 'E-learning platform with courses, quizzes, subscription payments.',
-      longDescription: 'Comprehensive online learning management system with course creation, video streaming, interactive quizzes, progress tracking, and subscription-based payment system.',
-      tech: ['Next.js', 'TypeScript', 'Firebase', 'Stripe API'],
-      icon: BookOpen,
-      color: 'text-orange-400',
-      github: 'https://github.com',
-      live: 'https://demo.com',
-      category: 'Education'
+      title: 'Kerchanshe Coffee Website',
+      subtitle: 'Promoting Ethiopian Coffee Heritage',
+      description: 'Developed a dynamic website for Kerchanshe Coffee, highlighting Ethiopia\'s coffee heritage, sourcing practices, and commitment to sustainability.',
+      longDescription: 'Built a responsive platform featuring detailed product information, farm insights, and online orders, ensuring seamless user experience across devices. Boosted global awareness of Ethiopian coffee, promoted sustainable practices, and enhanced customer engagement and sales.',
+      tech: ['React', 'Full Stack Development'],
+      icon: Globe,
+      color: 'text-yellow-400',
+      github: '#',
+      live: 'https://www.kerchanshecoffee.com/',
+      category: 'E-commerce'
     }
   ];
 
@@ -99,12 +111,12 @@ const Projects = () => {
               </div>
 
               {/* Links */}
-              <div className="flex space-x-4">
-                <Button variant="outline" size="sm" className="flex-1">
-                  <Github className="w-4 h-4 mr-2" />
-                  Code
-                </Button>
-                <Button size="sm" className="flex-1 bg-hero-gradient hover:opacity-90 text-white">
+              <div className="flex justify-center">
+                <Button 
+                  size="sm" 
+                  className="px-8 bg-hero-gradient hover:opacity-90 text-white"
+                  onClick={() => window.open(project.live, '_blank')}
+                >
                   <ExternalLink className="w-4 h-4 mr-2" />
                   Live Demo
                 </Button>
@@ -113,12 +125,6 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <Button variant="outline" size="lg" className="hover:bg-secondary/50">
-            <Github className="w-4 h-4 mr-2" />
-            View All Projects on GitHub
-          </Button>
-        </div>
       </div>
     </section>
   );

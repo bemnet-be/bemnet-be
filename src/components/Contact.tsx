@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Linkedin, Instagram } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -34,7 +34,7 @@ const Contact = () => {
       setCurrentCta((prev) => (prev + 1) % ctaMessages.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [ctaMessages.length]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -48,15 +48,32 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'bemnet.jemal@example.com' },
-    { icon: Phone, label: 'Phone', value: '+251 (0) 11 234 5678' },
-    { icon: MapPin, label: 'Location', value: 'Addis Ababa, Ethiopia' }
+    { 
+      icon: Mail, 
+      label: 'Email', 
+      value: 'bemnetbe30@gmail.com',
+      href: 'mailto:bemnetbe30@gmail.com',
+      action: 'Open email client'
+    },
+    { 
+      icon: Phone, 
+      label: 'Phone', 
+      value: '+251 943 626 231',
+      href: 'tel:+251943626231',
+      action: 'Call phone number'
+    },
+    { 
+      icon: MapPin, 
+      label: 'Location', 
+      value: 'Addis Ababa, Ethiopia',
+      href: 'https://maps.google.com/?q=Addis+Ababa+Ethiopia',
+      action: 'Open in Google Maps'
+    }
   ];
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' }
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/bemnet-jemal', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://www.instagram.com/bemnet_be', label: 'Instagram' }
   ];
 
   return (
@@ -90,15 +107,22 @@ const Contact = () => {
             {/* Contact Details */}
             <div className="space-y-6">
               {contactInfo.map((info) => (
-                <div key={info.label} className="flex items-center space-x-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                <a
+                  key={info.label}
+                  href={info.href}
+                  target={info.label === 'Location' ? '_blank' : undefined}
+                  rel={info.label === 'Location' ? 'noopener noreferrer' : undefined}
+                  className="flex items-center space-x-4 p-4 rounded-lg hover:bg-secondary/50 transition-colors cursor-pointer group"
+                  title={info.action}
+                >
+                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
                     <info.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="font-medium">{info.label}</div>
-                    <div className="text-muted-foreground">{info.value}</div>
+                    <div className="font-medium group-hover:text-primary transition-colors">{info.label}</div>
+                    <div className="text-muted-foreground group-hover:text-foreground transition-colors">{info.value}</div>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
 
