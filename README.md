@@ -1,7 +1,7 @@
 # Bemnet Jemal
 
 **Senior Frontend / Full-Stack Developer — React, Next.js & TypeScript**  
-Addis Ababa, Ethiopia · [Portfolio](https://bemnet-be.vercel.app) · [Hulufy](https://hulufy.com)
+Addis Ababa, Ethiopia · [Portfolio](https://bemnet.hulufy.com) · [Hulufy](https://hulufy.com)
 
 Full-stack developer with 3+ years building high-performance, responsive web and mobile applications. I specialize in clean, scalable frontend architecture, robust API integration, pixel-perfect Figma implementation, and interactive scroll-driven motion websites — verified across phone, tablet, and desktop.
 
