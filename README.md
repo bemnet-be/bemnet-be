@@ -12,10 +12,10 @@ Currently building **[Hulufy](https://hulufy.com)** — payment verification, ER
 - **Lead Three.js Developer — IDEEZA** (Dec 2025–Jul 2026)  
   Led development of the interactive 3D canvas that lets users view and modify AI-generated designs, built with Three.js inside a Next.js application — responsive, performant, and smooth to edit.
 
-- **Senior Frontend Developer — HabariDOC** (Remote, 2023–present)  
+- **Senior Frontend Developer — HabariDOC** (Remote, 2023–Oct 2025)  
   Digital telemedicine platform for Africa and international clients. Built scalable Next.js features improving page load speed by 50%, NextAuth authentication, secure payment processing (+35% successful transactions), and appointment booking.
 
-- **Frontend Developer — American Medical Center / Wastina** (Hybrid, 2023–present)  
+- **Frontend Developer — American Medical Center / Wastina** (Hybrid, 2023–Oct 2025)  
   Diaspora-supported healthcare membership platform. Improved user satisfaction and task completion by 40% through optimized UI, and reduced UI-related support requests by 35%.
 
 - **Frontend Developer — Berry Advertising Company** (2023–2024)  
